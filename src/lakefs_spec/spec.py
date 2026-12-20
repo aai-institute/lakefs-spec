@@ -546,6 +546,8 @@ class LakeFSFileSystem(AbstractFileSystem):
                 prefix=prefix, delimiter=delimiter, **self._request_config
             ):
                 if isinstance(obj, CommonPrefix):
+                    if not (prefix == "" or prefix.endswith("/")) and obj.path != f"{prefix}/":
+                        continue
                     # prefixes are added below.
                     info.append(
                         {
